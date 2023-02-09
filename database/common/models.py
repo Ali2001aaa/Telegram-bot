@@ -11,3 +11,7 @@ class ModelBase(pw.Model):
     class Meta():
         database = db
 
+
+class History(ModelBase):
+    number = pw.TextField()
+    message = pw.TextField()
