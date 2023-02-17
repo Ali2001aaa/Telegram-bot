@@ -1,3 +1,4 @@
+from typing import List
 from urllib.request import urlopen
 
 import requests
@@ -5,7 +6,17 @@ import requests
 from config_data import config
 
 
-def get_team_list(name):
+def get_team_list(name: str) -> List:
+    """
+        Function returns search results
+
+        :param name: team ID
+        :type name: int
+
+        :return: teams
+        :rtype: List
+    """
+
     url = "https://api-football-v1.p.rapidapi.com/v3/teams"
 
     querystring = {"search": name}

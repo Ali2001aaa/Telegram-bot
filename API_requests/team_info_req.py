@@ -3,7 +3,17 @@ import requests
 from config_data import config
 
 
-def get_team_info(name):
+def get_team_info(name: str) -> str:
+    """
+        Function returns information about team by team name
+
+        :param name: team name
+        :type: str
+
+        :return: info
+        :rtype: str
+    """
+
     url = "https://api-football-v1.p.rapidapi.com/v3/teams"
 
     querystring = {"name": name}
@@ -30,7 +40,17 @@ def get_team_info(name):
         return info
 
 
-def get_team_id(name):
+def get_team_id(name: str) -> int:
+    """
+        Function returns team id by team name
+
+        :param name: team name
+        :type: str
+
+        :return: team_id
+        :rtype: int
+    """
+
     url = "https://api-football-v1.p.rapidapi.com/v3/teams"
 
     querystring = {"name": name}

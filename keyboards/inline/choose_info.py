@@ -2,6 +2,12 @@ from telebot.types import InlineKeyboardButton, InlineKeyboardMarkup
 
 
 def info_type() -> InlineKeyboardMarkup:
+    """
+    Function creates inline buttons
+
+    :return: keyboard
+    :rtype: InlineKeyboardMarkup
+    """
     keyboard = InlineKeyboardMarkup()
     btn1 = InlineKeyboardButton('Results', callback_data='res_btn')
     btn2 = InlineKeyboardButton('Fixtures', callback_data='fxt_btn')

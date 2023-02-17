@@ -3,7 +3,17 @@ from datetime import datetime, timezone, date, timedelta
 from config_data import config
 
 
-def get_team_results(team_id):
+def get_team_results(team_id: int) -> str:
+    """
+        Function returns information about squad by team name
+
+        :param team_id: team ID
+        :type team_id: int
+
+        :return: results
+        :rtype: str
+    """
+
     url = "https://api-football-v1.p.rapidapi.com/v3/fixtures"
 
     querystring = {"season": "2022", "team": team_id, "from": date.today() - timedelta(days=120), "to": date.today()}

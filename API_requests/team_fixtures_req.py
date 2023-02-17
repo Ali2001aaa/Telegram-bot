@@ -3,7 +3,17 @@ from datetime import datetime, timezone
 from config_data import config
 
 
-def get_team_fixtures(team_id):
+def get_team_fixtures(team_id: int) -> str:
+    """
+    Function returns fixtures by team id
+
+    :param team_id: Team id
+    :type team_id: int
+
+    :return: fixtures
+    :rtype: str
+    """
+
     url = "https://api-football-v1.p.rapidapi.com/v3/fixtures"
 
     querystring = {"team": team_id, "next": "50"}

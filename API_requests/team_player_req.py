@@ -3,10 +3,20 @@ import requests
 from config_data import config
 
 
-def get_player_info(team):
+def get_player_info(team_id: int) -> str:
+    """
+        Function returns information about squad by team name
+
+        :param team_id: team name
+        :type team_id: int
+
+        :return: player_info
+        :rtype: str
+    """
+
     url = "https://api-football-v1.p.rapidapi.com/v3/players/squads"
 
-    querystring = {"team": team}
+    querystring = {"team": team_id}
 
     headers = {
         "X-RapidAPI-Key": config.RAPID_API_KEY,
