@@ -12,6 +12,5 @@ HOST_API = os.getenv('HOST_API')
 DEFAULT_COMMANDS = (
     ('start', "Запустить бота"),
     ('help', "Вывести справку"),
-    ('survey', "Данные"),
-    ('team_info', 'Статистика команд')
+    ('team_search', "Search team")
 )
