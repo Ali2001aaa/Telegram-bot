@@ -8,10 +8,9 @@ db = pw.SqliteDatabase('tg_bot.db')
 class ModelBase(pw.Model):
     created_at = pw.DateField(default=datetime.now())
 
-    class Meta():
+    class Meta:
         database = db
 
 
 class History(ModelBase):
-    number = pw.TextField()
-    message = pw.TextField()
+    search_result = pw.TextField()
