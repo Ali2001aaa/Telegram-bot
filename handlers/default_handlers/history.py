@@ -20,7 +20,7 @@ def bot_history(message: Message):
         :return:
     """
     count = 0
-    for el in models.History.select():
+    for el in models.History.select()[::-1]:
         count += 1
         if count == 10:
             break
