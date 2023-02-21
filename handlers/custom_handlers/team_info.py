@@ -1,7 +1,6 @@
 from typing import Dict
-
 from loader import bot
-
+from loguru import logger
 from telebot.types import Message, CallbackQuery
 
 from states.team_info_state import TeamInfoState
@@ -14,12 +13,18 @@ from API_requests.team_results_req import get_team_results
 
 from keyboards.inline.choose_team import team_list
 from keyboards.inline.choose_info import info_type
+from keyboards.reply.restart import restart
 
 from database.models import History, db
+
+
+logger.add('debug.json', format="{time} {level} {message}", level="DEBUG", rotation="10:00", compression="zip",
+           serialize=True)
 
 with db:
     db.create_tables([History])
 
+    @logger.catch
     @bot.message_handler(commands=['team_search'])
     def team_info(message: Message) -> None:
         """
@@ -35,6 +40,7 @@ with db:
                                                f'Search ...')
 
 
+    @logger.catch
     @bot.message_handler(state=TeamInfoState.search)
     def team_info(message: Message) -> None:
         """
@@ -52,6 +58,7 @@ with db:
                          reply_markup=team_list((data['team'])))
 
 
+    @logger.catch
     @bot.callback_query_handler(state=TeamInfoState.team, func=lambda call: True)
     def team_callback(call: CallbackQuery) -> Dict:
         """
@@ -65,7 +72,7 @@ with db:
         """
         with bot.retrieve_data(call.from_user.id, call.message.chat.id) as data:
             data['team'] = call.data
-            History.create(search=' ', search_result=call.data)
+            History.create(search_result=call.data)
         bot.answer_callback_query(call.id)
         bot.set_state(call.from_user.id, TeamInfoState.info, call.message.chat.id)
         bot.send_message(call.from_user.id, get_team_info(call.data), reply_markup=info_type())
@@ -73,6 +80,7 @@ with db:
         return data
 
 
+    @logger.catch
     @bot.callback_query_handler(state=TeamInfoState.info, func=lambda call: True)
     def team_info_callback(call: CallbackQuery) -> None:
         """
@@ -87,7 +95,7 @@ with db:
         bot.set_state(call.from_user.id, TeamInfoState.info, call.message.chat.id)
         if call.data == 'newt_btn':
             bot.set_state(call.from_user.id, TeamInfoState.search, call.message.chat.id)
-            bot.send_message(call.from_user.id, '/team_search')
+            bot.send_message(call.from_user.id, 'New team', reply_markup=restart())
         elif call.data == 'fxt_btn':
             with bot.retrieve_data(call.from_user.id, call.message.chat.id) as data:
                 bot.send_message(call.from_user.id, get_team_fixtures(get_team_id(data['team'])),

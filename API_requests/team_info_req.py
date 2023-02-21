@@ -1,8 +1,13 @@
 import requests
 
 from config_data import config
+from loguru import logger
+
+logger.add('debug.json', format="{time} {level} {message}", level="DEBUG", rotation="10:00", compression="zip",
+           serialize=True)
 
 
+@logger.catch
 def get_team_info(name: str) -> str:
     """
         Function returns information about team by team name
@@ -40,6 +45,7 @@ def get_team_info(name: str) -> str:
         return info
 
 
+@logger.catch
 def get_team_id(name: str) -> int:
     """
         Function returns team id by team name

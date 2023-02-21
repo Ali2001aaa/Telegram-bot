@@ -2,8 +2,13 @@ from telebot.types import Message
 
 from config_data.config import DEFAULT_COMMANDS
 from loader import bot
+from loguru import logger
+
+logger.add('debug.json', format="{time} {level} {message}", level="DEBUG", rotation="10:00", compression="zip",
+           serialize=True)
 
 
+@logger.catch
 @bot.message_handler(commands=['help'])
 def bot_help(message: Message):
     """

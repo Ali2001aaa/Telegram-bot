@@ -1,8 +1,13 @@
 import requests
 from datetime import datetime, timezone, date, timedelta
 from config_data import config
+from loguru import logger
+
+logger.add('debug.json', format="{time} {level} {message}", level="DEBUG", rotation="10:00", compression="zip",
+           serialize=True)
 
 
+@logger.catch
 def get_team_results(team_id: int) -> str:
     """
         Function returns information about squad by team name

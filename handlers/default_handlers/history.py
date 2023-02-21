@@ -3,8 +3,13 @@ from loader import bot
 from telebot.types import Message
 
 from database import models
+from loguru import logger
+
+logger.add('debug.json', format="{time} {level} {message}", level="DEBUG", rotation="10:00", compression="zip",
+           serialize=True)
 
 
+@logger.catch
 @bot.message_handler(commands=['history'])
 def bot_history(message: Message):
     """

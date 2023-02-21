@@ -1,6 +1,11 @@
 from telebot.types import InlineKeyboardButton, InlineKeyboardMarkup
+from loguru import logger
+
+logger.add('debug.json', format="{time} {level} {message}", level="DEBUG", rotation="10:00", compression="zip",
+           serialize=True)
 
 
+@logger.catch
 def info_type() -> InlineKeyboardMarkup:
     """
     Function creates inline buttons
