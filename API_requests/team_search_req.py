@@ -33,6 +33,7 @@ def get_team_list(name: str) -> List:
     response = requests.request("GET", url, headers=headers, params=querystring)
     response = response.json()
 
+
     if response:
         teams = list()
         team = ''
